@@ -45,7 +45,7 @@ jobs:
         run: python main.py --mode alert
 
       - name: Save duplicate-candle alert state
-        if: always()
+        if: always() && hashFiles('state/alert_state.json') != ''
         uses: actions/cache/save@v4
         with:
           path: state/alert_state.json
