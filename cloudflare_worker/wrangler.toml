@@ -1,0 +1,28 @@
+name = "xauusd-ema-adx-alerts"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+[triggers]
+# Runs every 5 minutes, 24/5 (Mon-Fri) directly on Cloudflare Edge (exact timing, PC can be OFF)
+crons = ["*/5 * * * 1-5"]
+
+[vars]
+SYMBOL = "XAU/USD"
+INTERVAL = "5min"
+OUTPUTSIZE = "260"
+ADX_MIN = "20.0"
+EMA_FAST = "9"
+EMA_SLOW = "15"
+CROSSOVER_LOOKBACK = "3"
+
+# Wrangler 4 automatically provisions STATE_KV on first deploy (no manual ID required)
+[[kv_namespaces]]
+binding = "STATE_KV"
