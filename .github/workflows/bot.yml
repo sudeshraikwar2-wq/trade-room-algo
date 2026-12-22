@@ -41,7 +41,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ACTIVE_PROFILE: XAUUSD_5M_USER_PROFILE
-          CROSSOVER_LOOKBACK: "3"
+          CROSSOVER_LOOKBACK: "12"
         run: python main.py --mode alert
 
       - name: Save duplicate-candle alert state
